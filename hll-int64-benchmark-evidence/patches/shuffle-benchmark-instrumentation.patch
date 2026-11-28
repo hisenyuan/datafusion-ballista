@@ -1,0 +1,32 @@
+diff --git a/benchmarks/src/bin/shuffle_bench.rs b/benchmarks/src/bin/shuffle_bench.rs
+index 080c8725..a5720df1 100644
+--- a/benchmarks/src/bin/shuffle_bench.rs
++++ b/benchmarks/src/bin/shuffle_bench.rs
+@@ -39,6 +39,7 @@ use ballista_core::config::{
+     BALLISTA_SHUFFLE_COLLECT_DISTINCT_COUNTS,
+     BALLISTA_SHUFFLE_COLLECT_DISTINCT_COUNTS_PRECISION,
+ };
++use ballista_core::error::BallistaError;
+ use ballista_core::execution_plans::sort_shuffle::{
+     SortShuffleConfig, SortShuffleWriterExec,
+ };
+@@ -281,7 +282,9 @@ async fn execute_shuffle_write(
+     )?;
+     let task_ctx = ctx.task_ctx();
+     let mut stream = exec.execute(0, task_ctx)?;
+-    let _ = utils::collect_stream(&mut stream).await;
++    utils::collect_stream(&mut stream)
++        .await
++        .map_err(BallistaError::into_datafusion)?;
+     let metrics: MetricsSet = exec.metrics().unwrap_or_default();
+ 
+     Ok(metrics)
+@@ -465,7 +468,7 @@ fn main() {
+                 last_metrics = metrics;
+             }
+         }
+-        println!("  [{label}] write: {elapsed:.3}s");
++        println!("  [{label}] write: {elapsed:.6}s");
+     }
+ 
+     if !times.is_empty() {
