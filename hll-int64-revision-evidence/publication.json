@@ -1,0 +1,12 @@
+{
+  "pr": "https://github.com/apache/datafusion-ballista/pull/2980",
+  "base_commit": "a67ca065642fee85207377463b3f20e4d9f1a090",
+  "original_candidate_commit": "aeb0bd33269427c702ea9bfcc47b45943a1721a0",
+  "revised_candidate_commit": "f406ded56d9f418d92948de499e0ff179cf12246",
+  "candidate_patch_sha256": "266d0bd8ffd20c11df917096ff8afad54976adb74f909ea4defbf8b582e31a92",
+  "archive": "ballista-2980-revision-evidence.zip",
+  "archive_size_bytes": 1604751,
+  "archive_entries": 2105,
+  "archive_sha256": "1951ea838567a7339db779ad3c53f8af234ec56a473a5cb6131932550be16e36",
+  "archive_capture_state": "Before revised candidate commit; original archive bytes preserved."
+}
